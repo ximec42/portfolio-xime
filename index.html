@@ -715,6 +715,49 @@
       text-decoration: none;
     }
 
+    /* Video Modal */
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .video-modal.active {
+      display: flex;
+    }
+
+    .video-modal-content {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .video-modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .video-modal-close:hover {
+      color: var(--accent);
+    }
+
+    .video-modal video {
+      width: 100%;
+      border-radius: 12px;
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .nav-links {
@@ -983,6 +1026,35 @@
         </div>
       </a>
 
+      <!-- Studio360 Video - Statua -->
+      <div class="video-card card-360" data-category="360" onclick="openVideoModal('statuafinal1.mp4')">
+        <div class="video-thumbnail">
+          <img src="studio360-thumb.jpg" alt="Studio360 - Statua">
+          <span class="category-badge badge-360">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            360°
+          </span>
+          <div class="video-overlay always-visible">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">Studio360 - Statua</h3>
+          <div class="video-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Jan 2025
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              DaVinci Resolve
+            </span>
+          </div>
+        </div>
+      </div>
+
       <!-- 360 Video -->
       <div class="video-card card-360" data-category="360">
         <div class="video-thumbnail">
@@ -1129,6 +1201,16 @@
     </div>
   </section>
 
+  <!-- Video Modal -->
+  <div id="videoModal" class="video-modal" onclick="closeVideoModal(event)">
+    <div class="video-modal-content">
+      <button class="video-modal-close" onclick="closeVideoModal(event)">&times;</button>
+      <video id="modalVideo" controls>
+        <source src="" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="footer">
     <p>© 2025 Ximena Coria. Built with passion and curiosity.</p>
@@ -1188,6 +1270,38 @@
       }
     `;
     document.head.appendChild(style);
+
+    // Video Modal functions
+    function openVideoModal(videoSrc) {
+      const modal = document.getElementById('videoModal');
+      const video = document.getElementById('modalVideo');
+      video.src = videoSrc;
+      modal.classList.add('active');
+      video.play();
+    }
+
+    function closeVideoModal(event) {
+      if (event.target.classList.contains('video-modal') || event.target.classList.contains('video-modal-close')) {
+        const modal = document.getElementById('videoModal');
+        const video = document.getElementById('modalVideo');
+        video.pause();
+        video.src = '';
+        modal.classList.remove('active');
+      }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('videoModal');
+        if (modal.classList.contains('active')) {
+          const video = document.getElementById('modalVideo');
+          video.pause();
+          video.src = '';
+          modal.classList.remove('active');
+        }
+      }
+    });
   </script>
 </body>
 </html>
