@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ximena Coria | Content Creator & Visual Storyteller</title>
+  <title>Ximena Coria | Video Editor &amp; Content Creator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -185,6 +185,13 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+    }
+
+    .hero-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
     }
 
     .hero-bio {
@@ -646,8 +653,25 @@
     .skills-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 2rem;
+      gap: 0.5rem;
+    }
+
+    .tools-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .tool-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+      gap: 1rem;
+    }
+
+    .tool-categories dt {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
     }
 
     .skill-tag {
@@ -837,8 +861,9 @@
       <h1>
         Hi, I'm <span class="gradient-text">Ximena Coria</span>
       </h1>
+      <p class="hero-role">Video Editor &amp; Content Creator</p>
       <p class="hero-bio">
-        I'm a passionate Content Creator currently exploring the world of video editing and immersive storytelling. I love documenting my learning process through real projects: from creating social media content for Newt to experimenting with 360° cinematography and post-production in DaVinci Resolve. I believe in 'learning by doing' and I'm always looking for new ways to tell stories through a lens.
+        I've created social media videos and visual content for Newt since 2023. I edit with DaVinci Resolve and I'm interested in story-led digital content and AI-assisted creative workflows.
       </p>
       <div class="hero-cta">
         <a href="#journey" class="btn-primary">
@@ -867,47 +892,21 @@
   <!-- Creative Journey Section -->
   <section class="section" id="journey">
     <div class="section-header">
-      <h2 class="section-title">My Creative Journey</h2>
-      <p class="section-subtitle">A collection of experiments, learnings, and stories told through video.</p>
+      <h2 class="section-title">Selected Work</h2>
+      <p class="section-subtitle">Video edits and social content for Newt, plus motion graphics, 360° projects, and visual design.</p>
     </div>
 
     <div class="category-tabs">
       <button class="tab-btn active" data-category="all">All Projects</button>
       <button class="tab-btn" data-category="newt">Newt Content</button>
       <button class="tab-btn" data-category="davinci">DaVinci Edits</button>
+      <button class="tab-btn" data-category="motion">Motion Graphics</button>
       <button class="tab-btn" data-category="360">360° Vision</button>
       <button class="tab-btn" data-category="design">Social Design</button>
-      <button class="tab-btn" data-category="motion">Motion Graphics</button>
     </div>
 
     <!-- Newt Featured Section -->
     <div class="newt-featured" data-category="newt">
-      <!-- Newt Content - YouTube Short (Vertical) -->
-      <a href="https://youtube.com/shorts/1OZuDuf7d5k" target="_blank" rel="noopener noreferrer" class="video-card vertical" data-category="newt">
-        <div class="video-thumbnail">
-          <img src="https://i.ytimg.com/vi/1OZuDuf7d5k/oar2.jpg" alt="Newt - Audiobooks Reel">
-          <span class="category-badge badge-newt">Newt</span>
-          <div class="video-overlay always-visible">
-            <div class="play-btn">
-              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="video-info">
-          <h3 class="video-title">Newt - Audiobooks Reel</h3>
-          <div class="video-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              Jan 2025
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              YouTube Short
-            </span>
-          </div>
-        </div>
-      </a>
-
       <!-- Newt Content - Standard YouTube Video (Horizontal) -->
       <a href="https://www.youtube.com/watch?v=1yXuR3dvLH4" target="_blank" rel="noopener noreferrer" class="video-card" data-category="newt">
         <div class="video-thumbnail">
@@ -933,11 +932,37 @@
           </div>
         </div>
       </a>
+
+      <!-- Newt Content - YouTube Short (Vertical) -->
+      <a href="https://youtube.com/shorts/1OZuDuf7d5k" target="_blank" rel="noopener noreferrer" class="video-card vertical" data-category="newt">
+        <div class="video-thumbnail">
+          <img src="https://i.ytimg.com/vi/1OZuDuf7d5k/oar2.jpg" alt="Newt - Audiobooks Reel">
+          <span class="category-badge badge-newt">Newt</span>
+          <div class="video-overlay always-visible">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">Newt - Audiobooks Reel</h3>
+          <div class="video-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Jan 2025
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              YouTube Short
+            </span>
+          </div>
+        </div>
+      </a>
     </div>
 
     <div class="video-grid">
       <!-- DaVinci Edit 1 - Instagram Reel -->
-      <a href="https://www.instagram.com/newt.app/reel/DIMSUt4RSZp/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="davinci">
+      <a href="https://www.instagram.com/newt.app/reel/DIMSUt4RSZp/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="newt davinci">
         <div class="video-thumbnail">
           <img src="reel1.png" alt="How far can the human mind go?">
           <span class="category-badge badge-davinci">DaVinci</span>
@@ -963,7 +988,7 @@
       </a>
 
       <!-- DaVinci Edit 2 - Instagram Reel -->
-      <a href="https://www.instagram.com/newt.app/reel/DI68jyFx3Hj/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="davinci">
+      <a href="https://www.instagram.com/newt.app/reel/DI68jyFx3Hj/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="newt davinci">
         <div class="video-thumbnail">
           <img src="reel2.png" alt="What if your book could answer you">
           <span class="category-badge badge-davinci">DaVinci</span>
@@ -989,7 +1014,7 @@
       </a>
 
       <!-- DaVinci Edit 3 - Instagram Reel -->
-      <a href="https://www.instagram.com/newt.app/reel/DJuecMYR_CI/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="davinci">
+      <a href="https://www.instagram.com/newt.app/reel/DJuecMYR_CI/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="newt davinci">
         <div class="video-thumbnail">
           <img src="reel3.png" alt="All Quiet on the Western Front">
           <span class="category-badge badge-davinci">DaVinci</span>
@@ -1015,7 +1040,7 @@
       </a>
 
       <!-- DaVinci Edit 4 - Instagram Reel -->
-      <a href="https://www.instagram.com/newt.app/reel/DSBbutiD_2d/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="davinci">
+      <a href="https://www.instagram.com/newt.app/reel/DSBbutiD_2d/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="newt davinci">
         <div class="video-thumbnail">
           <img src="reel4.png" alt="It is as much Asia">
           <span class="category-badge badge-davinci">DaVinci</span>
@@ -1039,6 +1064,49 @@
           </div>
         </div>
       </a>
+
+      <!-- Newt Visual Post - Instagram Image -->
+      <a href="https://www.instagram.com/newt.app/p/DDqELD7x-iA/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="newt">
+        <div class="video-thumbnail">
+          <img src="reel5.png" alt="How to read in Newt">
+          <span class="category-badge badge-newt">Newt</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">How to Read in Newt - Tutorial</h3>
+          <div class="video-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              2024
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Instagram
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Motion Graphics 1 -->
+      <div class="video-card" data-category="motion" onclick="openVideoModal('motion1.mp4')">
+        <div class="video-thumbnail">
+          <img src="motion1-thumb.jpg" alt="Motion Graphics - Newt">
+          <span class="category-badge badge-motion">Motion</span>
+          <div class="video-overlay always-visible">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">Motion Graphics - Newt Promo</h3>
+          <div class="video-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Jan 2025
+            </span>
+          </div>
+        </div>
+      </div>
 
       <!-- Insta360 - Jardin Japones -->
       <div class="video-card card-360" data-category="360" onclick="openVideoModal('jardin japones.mp4')">
@@ -1127,27 +1195,6 @@
         </div>
       </div>
 
-      <!-- Newt Visual Post - Instagram Image -->
-      <a href="https://www.instagram.com/newt.app/p/DDqELD7x-iA/" target="_blank" rel="noopener noreferrer" class="video-card" data-category="newt">
-        <div class="video-thumbnail">
-          <img src="reel5.png" alt="How to read in Newt">
-          <span class="category-badge badge-newt">Newt</span>
-        </div>
-        <div class="video-info">
-          <h3 class="video-title">How to Read in Newt - Tutorial</h3>
-          <div class="video-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              2024
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              Instagram
-            </span>
-          </div>
-        </div>
-      </a>
-
       <!-- 360 Video 2 -->
       <div class="video-card card-360" data-category="360">
         <div class="video-thumbnail">
@@ -1172,32 +1219,6 @@
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               360° Experience
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Motion Graphics 1 -->
-      <div class="video-card" data-category="motion" onclick="openVideoModal('motion1.mp4')">
-        <div class="video-thumbnail">
-          <img src="motion1-thumb.jpg" alt="Motion Graphics - Newt">
-          <span class="category-badge badge-motion">Motion</span>
-          <div class="video-overlay always-visible">
-            <div class="play-btn">
-              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="video-info">
-          <h3 class="video-title">Motion Graphics - Newt Promo</h3>
-          <div class="video-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              Jan 2025
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              After Effects
             </span>
           </div>
         </div>
@@ -1280,29 +1301,42 @@
         <div class="about-image-decoration"></div>
       </div>
       <div class="about-text">
-        <h2>About My <span class="gradient-text">Digital Garden</span></h2>
+        <h2>About <span class="gradient-text">Me</span></h2>
         <p>
-          This space is my creative playground — a living portfolio that grows with every project I take on. I believe the best way to learn is by doing, and every video here represents a step in my journey.
+          Since 2023, I’ve worked on digital content and creative projects for Newt, creating social media videos and visual content that show what the app does and how its features work.
         </p>
-        <p>
-          From crafting engaging social media content for Newt to diving deep into color grading in DaVinci Resolve, I'm constantly experimenting with new techniques and pushing my creative boundaries.
-        </p>
-        <p>
-          My latest obsession? 360° cinematography. There's something magical about creating immersive experiences that let viewers step inside a story.
-        </p>
-        <div class="skills-list">
-          <span class="skill-tag">Video Editing</span>
-          <span class="skill-tag">DaVinci Resolve</span>
-          <span class="skill-tag">360° Video</span>
-          <span class="skill-tag">Content Creation</span>
-          <span class="skill-tag">Social Media</span>
-          <span class="skill-tag">Storytelling</span>
-          <span class="skill-tag">Color Grading</span>
-          <span class="skill-tag">Motion Graphics</span>
-          <span class="skill-tag">Graphic Design</span>
-          <span class="skill-tag">Figma</span>
-          <span class="skill-tag">Canva</span>
-        </div>
+        <h3 class="tools-heading">Production Tools</h3>
+        <dl class="tool-categories">
+          <div>
+            <dt>Video editing</dt>
+            <dd class="skills-list"><span class="skill-tag">DaVinci Resolve</span></dd>
+          </div>
+          <div>
+            <dt>Design</dt>
+            <dd class="skills-list">
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">Canva</span>
+            </dd>
+          </div>
+          <div>
+            <dt>360° video</dt>
+            <dd class="skills-list"><span class="skill-tag">Insta360</span></dd>
+          </div>
+        </dl>
+        <h3 class="tools-heading">AI &amp; Creative Technology</h3>
+        <dl class="tool-categories">
+          <div>
+            <dt>AI assistants</dt>
+            <dd class="skills-list">
+              <span class="skill-tag">Claude</span>
+              <span class="skill-tag">Codex</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Creative technology</dt>
+            <dd class="skills-list"><span class="skill-tag">Remotion (basic)</span></dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
@@ -1376,7 +1410,7 @@
 
         // Handle other cards in the grid
         cards.forEach(card => {
-          if (category === 'all' || card.dataset.category === category) {
+          if (category === 'all' || card.dataset.category.split(' ').includes(category)) {
             card.style.display = 'block';
             card.style.animation = 'fadeIn 0.5s ease forwards';
           } else {
